@@ -13,12 +13,15 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import fr.memoires_vives.bll.CategoryService;
 import fr.memoires_vives.bll.MemoryService;
+import fr.memoires_vives.bll.MemoryStructuredDataService;
 import fr.memoires_vives.bll.MemoryUrlService;
 import fr.memoires_vives.bo.Category;
 import fr.memoires_vives.bo.Memory;
+import fr.memoires_vives.bo.MemoryState;
 import fr.memoires_vives.bo.MemoryVisibility;
 import fr.memoires_vives.dto.MemoryForm;
 import fr.memoires_vives.exception.ValidationException;
+import fr.memoires_vives.utils.LocationLabels;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -35,12 +38,14 @@ public class MemoryController {
 	private final MemoryService memoryService;
 	private final CategoryService categoryService;
 	private final MemoryUrlService memoryUrlService;
-	
+	private final MemoryStructuredDataService structuredDataService;
+
 	public MemoryController(MemoryService memoryService, CategoryService categoryService,
-			MemoryUrlService memoryUrlService) {
+			MemoryUrlService memoryUrlService, MemoryStructuredDataService structuredDataService) {
 		this.memoryService = memoryService;
 		this.categoryService = categoryService;
 		this.memoryUrlService = memoryUrlService;
+		this.structuredDataService = structuredDataService;
 	}
 
 	@ModelAttribute("visibilities")
@@ -102,8 +107,18 @@ public class MemoryController {
 			return null;
 		}
 
+		boolean indexable = memoryToDisplay.getState() == MemoryState.PUBLISHED
+				&& memoryToDisplay.getVisibility() == MemoryVisibility.PUBLIC;
+		
+		String place = LocationLabels.placeLabel(memoryToDisplay.getLocation());
+		String pageTitle = abbreviate(memoryToDisplay.getTitle(), 60) + (place != null ? " - " + place : "") + " | Mémoires vives";
+
 		model.addAttribute("memoryToDisplay", memoryToDisplay);
 		model.addAttribute("canonicalUrl", canonical);
+		model.addAttribute("metaDescription", abbreviate(memoryToDisplay.getDescription(), 155));
+		model.addAttribute("robots", indexable ? "index, follow" : "noindex, nofollow");
+		model.addAttribute("jsonLd", indexable ? structuredDataService.buildJsonLd(memoryToDisplay, canonical) : null);
+		model.addAttribute("pageTitle", pageTitle);
 		return "memory";
 	}
 
@@ -140,5 +155,15 @@ public class MemoryController {
 			return "memory-form";
 		}
 
+	}
+
+	private static String abbreviate(String text, int max) {
+		if (text == null)
+			return "";
+		String clean = text.replaceAll("\\s+", " ").trim();
+		if (clean.length() <= max)
+			return clean;
+		int cut = clean.lastIndexOf(' ', max);
+		return clean.substring(0, cut > 0 ? cut : max) + "…";
 	}
 }

@@ -1,6 +1,7 @@
 <th:block th:fragment="memoryHead">
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
 		integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+	<script type="application/ld+json" th:if="${jsonLd != null}" th:utext="${jsonLd}"></script>
 </th:block>
 
 <th:block th:fragment="indexHead">
@@ -10,10 +11,64 @@
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
 		integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 	<meta name="google-site-verification" content="P3G2KmZFjQTBFyqTZSUgPiH7O5MJrC5azUEXFIFjkJc" />
+	<script type="application/ld+json" th:inline="none">
+	{
+	  "@context": "https://schema.org",
+	  "@graph": [
+	    {
+	      "@type": "Organization",
+	      "@id": "https://memoires-vives.fr/#organization",
+	      "name": "Mémoires vives",
+	      "url": "https://memoires-vives.fr/",
+	      "description": "Plateforme collaborative de mémoire locale : souvenirs et témoignages géolocalisés."
+	    },
+	    {
+	      "@type": "WebSite",
+	      "@id": "https://memoires-vives.fr/#website",
+	      "url": "https://memoires-vives.fr/",
+	      "name": "Mémoires vives",
+	      "inLanguage": "fr",
+	      "publisher": { "@id": "https://memoires-vives.fr/#organization" }
+	    }
+	  ]
+	}
+	</script>
 </th:block>
 
 <th:block th:fragment="geoMemHead">
 	<!--	ajout CRSF token pour méthode POST dans l'appel à l'API-->
 	<meta name="_csrf" th:content="${_csrf.token}">
 	<meta name="_csrf_header" th:content="${_csrf.headerName}">
+</th:block>
+
+<th:block th:fragment="aboutHead">
+	<script type="application/ld+json" th:inline="none">
+	{
+	  "@context": "https://schema.org",
+	  "@graph": [
+	    {
+	      "@type": "Organization",
+	      "@id": "https://memoires-vives.fr/#organization",
+	      "name": "Mémoires vives",
+	      "url": "https://memoires-vives.fr/",
+	      "description": "Plateforme collaborative de mémoire locale : souvenirs et témoignages géolocalisés."
+	    },
+	    {
+	      "@type": "WebSite",
+	      "@id": "https://memoires-vives.fr/#website",
+	      "url": "https://memoires-vives.fr/",
+	      "name": "Mémoires vives",
+	      "inLanguage": "fr",
+	      "publisher": { "@id": "https://memoires-vives.fr/#organization" }
+	    },
+	    {
+	      "@type": "AboutPage",
+	      "url": "https://memoires-vives.fr/about",
+	      "name": "À propos de Mémoires vives",
+	      "isPartOf": { "@id": "https://memoires-vives.fr/#website" },
+	      "about": { "@id": "https://memoires-vives.fr/#organization" }
+	    }
+	  ]
+	}
+	</script>
 </th:block>

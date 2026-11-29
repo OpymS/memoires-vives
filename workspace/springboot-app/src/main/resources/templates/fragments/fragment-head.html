@@ -11,6 +11,12 @@
 	<link th:if="${canonical != ''}" rel="canonical" th:href="${canonical}" />
 	<meta th:if="${robots != ''}" name="robots" th:content="${robots ?: 'index, follow'}">
 	<meta name="author" content="Mémoires vives" />
+	<meta property="og:site_name" content="Mémoires vives">
+	<meta property="og:locale" content="fr_FR">
+	<meta property="og:type" content="website">
+	<meta property="og:title" th:content="${title}">
+	<meta th:if="${description != ''}" property="og:description" th:content="${description}">
+	<meta th:if="${canonical != ''}" property="og:url" th:content="${canonical}">
 
 	<link rel="stylesheet" th:href="@{/css/style.build.tailwind.css}" />
 	<link rel="icon" href="/images/public/favicon.ico" />

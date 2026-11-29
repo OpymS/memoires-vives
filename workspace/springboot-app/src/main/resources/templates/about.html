@@ -7,7 +7,7 @@
 	 catastrophes naturelles, anecdotes. Contribuez à la mémoire vivante des lieux.',
 	'index, follow',
 	'https://memoires-vives.fr/about',
-	~{}
+	~{fragments/fragment-extra-head::aboutHead}
 )}">
 </head>
 
@@ -19,6 +19,11 @@
 			<h1 class="h1-title">Mémoires vives</h1>
 			<p class="text-lg text-gray-700">
 				Une carte participative où les souvenirs reprennent vie et se partagent à travers les lieux.
+			</p>
+			<p class="mt-4">
+				<strong>Mémoires vives</strong> est une plateforme collaborative gratuite de mémoire locale :
+				chacun·e y publie des souvenirs et des témoignages, rattachés à un lieu précis sur une carte,
+				avec la possibilité de citer des sources. On peut les explorer par lieu, par thème ou par période.
 			</p>
 		</section>
 
@@ -77,20 +82,78 @@
 		<section class="mb-12">
 			<h2 class="h2-title">Pour qui ?</h2>
 			<p>
-				Ce site s’adresse aux passionné·e·s d’histoire, aux curieux·ses, aux enseignant·e·s, aux chercheur·e·s,
-				aux familles et aux voyageur·euse·s de mémoire. Chaque membre peut y trouver sa place : pour
-				transmettre, témoigner, ou simplement découvrir.
+				Ce site s’adresse aux historiens amateurs et passionné·e·s d’histoire locale, aux généalogistes,
+				aux membres de sociétés d’histoire, aux enseignant·e·s, aux chercheur·e·s, aux familles et aux
+				voyageur·euse·s de mémoire. Chacun peut y trouver sa place : pour transmettre, témoigner, vérifier
+				un fait ou simplement découvrir.
 			</p>
 		</section>
 
 		<section class="mb-12">
-			<h2 class="h2-title">Respect et bienveillance</h2>
+			<h2 class="h2-title">Respect, modération et sources</h2>
 			<p>
 				Parce que chaque souvenir compte, la communauté <em>Mémoires vives</em> s’engage à préserver le respect,
-				la véracité et la dignité
-				des récits partagés. Les contributions sont modérées et peuvent être accompagnées de sources ou de
-				précisions historiques.
+				la véracité et la dignité des récits partagés.
 			</p>
+			<p class="mb-4">
+				Un souvenir peut être accompagné de sources (archives, ouvrages, articles, documents). Chaque source
+				a un statut :
+			</p>
+			<ul class="list-disc list-inside mb-4">
+				<li><strong>Source approuvée</strong> : vérifiée par la modération et affichée directement sur la fiche.
+				</li>
+				<li><strong>Source en attente</strong> : proposée mais pas encore vérifiée, affichée repliée.</li>
+				<li><strong>Source rejetée</strong> : écartée et non affichée publiquement.</li>
+			</ul>
+			<p>
+				Un souvenir est un témoignage, pas une vérité établie : les sources permettent au lecteur de
+				recouper l’information.
+			</p>
+		</section>
+
+		<section class="mb-12">
+			<h2 class="h2-title">Réutiliser et citer les souvenirs</h2>
+			<p class="mb-4">
+				Les textes sont publiés sous licence Creative Commons BY-SA 4.0.
+				Pour citer un souvenir, indiquez son titre, son auteur, la mention « Mémoires vives » et l’adresse
+				de la fiche, par exemple :
+			</p>
+			<p class="mb-4 italic">
+				« Titre du souvenir », [auteur], Mémoires vives, https://memoires-vives.fr/…, consulté le [date].
+			</p>
+		</section>
+
+		<section class="mb-12">
+			<h2 class="h2-title">Questions fréquentes</h2>
+			<details class="mb-3">
+				<summary class="font-semibold cursor-pointer">Faut-il un compte pour lire les souvenirs ?</summary>
+				<p class="mt-2">Non les souvenirs sont publics et accessibles à tou·te·s une fois publiés.</p>
+			</details>
+			<details class="mb-3">
+				<summary class="font-semibold cursor-pointer">Comment publier un souvenir ?</summary>
+				<p class="mt-2">Créez un compte, choisissez un lieu sur la carte, rédigez votre souvenir, ajoutez une
+					photo et des sources si vous en avez, puis soumettez-le.</p>
+			</details>
+			<details class="mb-3">
+				<summary class="font-semibold cursor-pointer">Comment corriger ou retirer un souvenir ?</summary>
+				<p class="mt-2">Pour corriger un souvenir que vous avez publié, connectez-vous, allez sur la fiche du
+					souvenir et cliquez sur Modifier.</p>
+				<p class="mt-2">Pour supprimer un souvenir que vous avez publié envoyez un mail à <a
+						href="mailto:contact@memoires-vives.fr"
+						class="text-[#7e9076] hover:underline">contact@memoires-vives.fr</a> avec l'adresse mail
+					associée à votre compte.</p>
+			</details>
+			<details class="mb-3">
+				<summary class="font-semibold cursor-pointer">Qui gère Mémoires vives ?</summary>
+				<p class="mt-2">
+					Mémoires vives est un projet personnel, créé et géré bénévolement par Olivier,
+					passionné par la mémoire des lieux. Il n’y a ni entreprise ni publicité derrière le site : seulement
+					l’envie de donner une place
+					aux souvenirs liés aux lieux. Pour une question, une correction ou une demande de retrait :
+					<a href="mailto:contact@memoires-vives.fr"
+						class="text-[#7e9076] hover:underline">contact@memoires-vives.fr</a>
+				</p>
+			</details>
 		</section>
 
 		<section>
