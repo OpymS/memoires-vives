@@ -2,8 +2,8 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="~{fragments/fragment-head :: head(
-	'Partagez la mémoire locale de votre région - ' + ${country} + '| Mémoires vives',
-	'Découvrez et partagez des souvenirs locaux de ' + ${country},
+	${pageTitle},
+	${metaDescription},
 	'index, follow',
 	${canonicalUrl},
 	~{fragments/fragment-extra-head::geoMemHead}
@@ -33,6 +33,18 @@
 		</nav>
 		<h1 class="h1-title">Souvenirs de <span th:unless="${city == null}" th:text="${city} + ' - '"></span><span
 				th:text="${country}"></span></h1>
+		<p class="w-full md:w-4/5 text-ink-soft mb-4" th:text="${intro}"></p>
+
+		<section class="w-full md:w-4/5 mb-6" th:if="${cities != null and !cities.isEmpty()}">
+			<h2 class="h2-title">Villes</h2>
+			<ul class="flex flex-wrap gap-x-4 gap-y-2">
+				<li th:each="c : ${cities}">
+					<a th:href="@{/memories/{country}/{city}(country=${countrySlug}, city=${c.citySlug})}"
+						th:text="${c.city} + ' (' + ${c.memoryCount} + ')'"
+						class="text-olive font-semibold hover:underline"></a>
+				</li>
+			</ul>
+		</section>
 		<input type="hidden" id="country-input" th:value="${countrySlug}" />
 		<input type="hidden" id="city-input" th:value="${citySlug}" />
 		<div th:replace="~{fragments/fragment-filters-container :: filters-container(false)}"></div>

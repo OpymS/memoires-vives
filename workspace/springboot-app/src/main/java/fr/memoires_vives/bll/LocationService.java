@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import fr.memoires_vives.bo.Location;
+import fr.memoires_vives.dto.CityCount;
 
 public interface LocationService {
 	Location saveLocation(Location location);
@@ -24,4 +25,6 @@ public interface LocationService {
 	List<String> getCountrySlugs();
 	
 	List<String> getCitySlugsByCountry(String countrySlug);
+	
+	List<CityCount> getCitiesWithCount(String countrySlug);
 }

@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import fr.memoires_vives.bo.Location;
 import fr.memoires_vives.bo.MemoryState;
+import fr.memoires_vives.bo.MemoryVisibility;
+import fr.memoires_vives.dto.CityCount;
 import fr.memoires_vives.dto.GeocodingResult;
 import fr.memoires_vives.exception.GeocodingException;
 import fr.memoires_vives.repositories.LocationRepository;
@@ -100,22 +102,22 @@ public class LocationServiceImpl implements LocationService {
 	public Optional<String> resolveCountryLabel(String countrySlug) {
 		return locationRepository.findCountryByFrequency(countrySlug).stream().findFirst();
 	}
-	
+
 	@Override
 	public Optional<String> resolveCityLabel(String citySlug, String countrySlug) {
 		return locationRepository.findCityByFrequency(citySlug, countrySlug).stream().findFirst();
 	}
-	
+
 	@Override
 	public List<String> getCountrySlugs() {
 		return locationRepository.findAllCountrySlugsWithPublishedMemories(MemoryState.PUBLISHED);
 	}
-	
+
 	@Override
 	public List<String> getCitySlugsByCountry(String countrySlug) {
 		return locationRepository.findAllCitySlugsByCountryWithPublishedMemories(MemoryState.PUBLISHED, countrySlug);
 	}
-	
+
 // Les méthodes privées
 
 	private BigDecimal normalizeLongitude(BigDecimal longitude) {
@@ -131,5 +133,10 @@ public class LocationServiceImpl implements LocationService {
 			result = result.add(fullCircle);
 		}
 		return result;
+	}
+
+	@Override
+	public List<CityCount> getCitiesWithCount(String countrySlug) {
+		return locationRepository.findCitiesWithCount(MemoryState.PUBLISHED, MemoryVisibility.PUBLIC, countrySlug);
 	}
 }
