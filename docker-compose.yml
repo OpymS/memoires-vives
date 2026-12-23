@@ -14,6 +14,11 @@ services:
       - springboot-app
     networks:
       - webnet
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
 
   mysql:
     image: mysql:8.0
